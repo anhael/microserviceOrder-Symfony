@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PromoCodeLine{% endblock %}
+
+{% block body %}
+    <h1>PromoCodeLine</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ promo_code_line.id }}</td>
+            </tr>
+            <tr>
+                <th>TicketTypeId</th>
+                <td>{{ promo_code_line.ticketTypeId }}</td>
+            </tr>
+            <tr>
+                <th>Amount</th>
+                <td>{{ promo_code_line.amount }}</td>
+            </tr>
+            <tr>
+                <th>Percentage</th>
+                <td>{{ promo_code_line.percentage }}</td>
+            </tr>
+            <tr>
+                <th>PerTicket</th>
+                <td>{{ promo_code_line.perTicket ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_promo_code_line_index') }}">back to list</a>
+
+    <a href="{{ path('app_promo_code_line_edit', {'id': promo_code_line.id}) }}">edit</a>
+
+    {{ include('promo_code_line/_delete_form.html.twig') }}
+{% endblock %}

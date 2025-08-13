@@ -1,0 +1,6 @@
+{
+    "require": {
+        "grpc/grpc": "^1.57",
+        "symfony/uid": "^6.3"
+    }
+}

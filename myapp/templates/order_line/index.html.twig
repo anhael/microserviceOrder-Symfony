@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}OrderLine index
+{% endblock %}
+
+{% block body %}
+	<h1>OrderLine index</h1>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Id</th>
+				<th>CreateDate</th>
+				<th>WriteDate</th>
+				<th>CreateUid</th>
+				<th>WriteUid</th>
+				<th>EventId</th>
+				<th>TicketTypeId</th>
+				<th>Qty</th>
+				<th>PriceUnit</th>
+				<th>PriceReduce</th>
+				<th>PriceSubtotal</th>
+				<th>Discount</th>
+				<th>Section</th>
+				<th>Place</th>
+				<th>IsAdmission</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for order_line in order_lines %}
+				<tr>
+					<td>{{ order_line.id }}</td>
+					<td>{{ order_line.createDate ? order_line.createDate|date('Y-m-d H:i:s') : '' }}</td>
+					<td>{{ order_line.writeDate ? order_line.writeDate|date('Y-m-d H:i:s') : '' }}</td>
+					<td>{{ order_line.createUid }}</td>
+					<td>{{ order_line.writeUid }}</td>
+					<td>{{ order_line.eventId }}</td>
+					<td>{{ order_line.ticketTypeId }}</td>
+					<td>{{ order_line.qty }}</td>
+					<td>{{ order_line.priceUnit }}</td>
+					<td>{{ order_line.priceReduce }}</td>
+					<td>{{ order_line.priceSubtotal }}</td>
+					<td>{{ order_line.discount }}</td>
+					<td>{{ order_line.section }}</td>
+					<td>{{ order_line.place }}</td>
+					<td>{{ order_line.isAdmission ? 'Yes' : 'No' }}</td>
+					<td>
+						<a href="{{ path('app_order_line_show', {'id': order_line.id}) }}">show</a>
+						<a href="{{ path('app_order_line_edit', {'id': order_line.id}) }}">edit</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="16">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<a href="{{ path('app_order_line_list') }}">Create new</a>
+{% endblock %}

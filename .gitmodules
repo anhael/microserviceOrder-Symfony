@@ -1,0 +1,4 @@
+
+[submodule "myapp/proto"]
+	path = myapp/proto
+	url = https://NextHope_Business_Solution@bitbucket.org/businesssolutionnexthope/proto.git

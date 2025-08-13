@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PromoCodeLine index
+{% endblock %}
+
+{% block body %}
+	<h1>PromoCodeLine index</h1>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Id</th>
+				<th>TicketTypeId</th>
+				<th>Amount</th>
+				<th>Percentage</th>
+				<th>Promocode</th>
+				<th>PerTicket</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for promo_code_line in promo_code_lines %}
+				<tr>
+					<td>{{ promo_code_line.id }}</td>
+					<td>{{ promo_code_line.ticketTypeId }}</td>
+					<td>{{ promo_code_line.amount }}</td>
+					<td>{{ promo_code_line.percentage }}</td>
+					<td>{{ promo_code_line.promocodes.id }}</td>
+					<td>{{ promo_code_line.perTicket ? 'Yes' : 'No' }}</td>
+					<td>
+						<a href="{{ path('app_promo_code_line_show', {'id': promo_code_line.id}) }}">show</a>
+						<a href="{{ path('app_promo_code_line_edit', {'id': promo_code_line.id}) }}">edit</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="6">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<a href="{{ path('app_promo_code_line_new') }}">Create new</a>
+{% endblock %}
